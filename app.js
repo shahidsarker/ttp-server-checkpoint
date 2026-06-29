@@ -54,7 +54,20 @@ router.get("/api/plants/:id", async (req, res) => {
     } else {
       return res.status(404).send(`Plant with id '${req.params.id}' not found`);
     }
-  } catch (error) {}
+  } catch (error) {
+    console.log(error);
+  }
+});
+
+router.post("/api/plants", (req, res) => {
+  try {
+    const { name, type, sunlight, watered } = req.body;
+    const newPlant = { id: nextId++, name, type, sunlight, watered };
+    plants.push(newPlant);
+    res.status(201).json(newPlant);
+  } catch (error) {
+    console.log(error);
+  }
 });
 
 app.use(router);
