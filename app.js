@@ -70,6 +70,23 @@ router.post("/api/plants", (req, res) => {
   }
 });
 
+router.patch("/api/plants/:id", (req, res) => {
+  try {
+    const updates = req.body;
+    const plant = plants.find((p) => p.id === Number(req.params.id));
+    if (plant) {
+      for (let key in updates) {
+        if (plant[key] !== undefined) plant[key] = updates[key];
+      }
+      res.json(plant);
+    } else {
+      return res.status(404).send(`Plant with id '${req.params.id}' not found`);
+    }
+  } catch (error) {
+    console.log(error);
+  }
+});
+
 app.use(router);
 
 app.listen(port, () => {
