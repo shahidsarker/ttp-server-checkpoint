@@ -35,10 +35,26 @@ app.use(express.json());
 const router = express.Router();
 
 router.get("/api/plants/", (req, res) => {
-  if (req.query["type"]) {
-    return res.json(plants.filter((p) => p.type === req.query["type"]));
+  try {
+    if (req.query["type"]) {
+      return res.json(plants.filter((p) => p.type === req.query["type"]));
+    }
+    return res.json(plants);
+  } catch (error) {
+    console.log(error);
   }
-  return res.json(plants);
+});
+
+router.get("/api/plants/:id", async (req, res) => {
+  try {
+    const plant = plants.find((p) => p.id === Number(req.params.id));
+    if (plant) {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      return res.json(plant);
+    } else {
+      return res.status(404).send(`Plant with id '${req.params.id}' not found`);
+    }
+  } catch (error) {}
 });
 
 app.use(router);
